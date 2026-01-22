@@ -18,7 +18,7 @@
                 <span class="logo-text">fake<span class="lime">lime</span></span>
             </div>
             <div class="auth-buttons">
-                <button id="loginBtn" class="btn btn-primary" onclick="login()">
+                <button id="loginBtn" class="btn btn-primary" onclick="login('keycloak')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
                         <polyline points="10 17 15 12 10 7" />
@@ -51,13 +51,44 @@
                     <h1>Secure Identity <span class="highlight">Portal</span></h1>
                     <p>Enterprise-grade authentication powered by Keycloak. Experience secure single sign-on with
                         industry-standard OAuth 2.0 and OpenID Connect protocols.</p>
-                    <button class="btn btn-large btn-primary" onclick="login()">
-                        Get Started
+                    <button class="btn btn-large btn-primary" onclick="login('keycloak')">
+                        Get Started with Keycloak
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="5" y1="12" x2="19" y2="12" />
                             <polyline points="12 5 19 12 12 19" />
                         </svg>
                     </button>
+                    <button class="btn btn-large btn-secondary" onclick="login('ping')" style="margin-top: 1rem;">
+                        Login with Ping Identity
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </button>
+
+                    <!-- Configuration Section (Collapsible) -->
+                    <div style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                        <details>
+                            <summary style="cursor: pointer; color: #aaa;">Ping Identity Configuration</summary>
+                            <div
+                                style="text-align: left; margin-top: 1rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+                                <div style="margin-bottom: 0.5rem;">
+                                    <label style="display: block; font-size: 0.8rem; margin-bottom: 0.2rem;">Client
+                                        ID</label>
+                                    <input type="text" id="pingClientId" value="ping-spa-client"
+                                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #444; background: #222; color: white;">
+                                </div>
+                                <div style="margin-bottom: 0.5rem;">
+                                    <label style="display: block; font-size: 0.8rem; margin-bottom: 0.2rem;">Issuer URL
+                                        (OIDC)</label>
+                                    <input type="text" id="pingIssuer" value="https://auth.pingone.com/your-env-id/as"
+                                        style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #444; background: #222; color: white;">
+                                </div>
+                                <button class="btn btn-sm btn-secondary" onclick="savePingConfig()"
+                                    style="width: 100%; margin-top: 0.5rem;">Save Config</button>
+                            </div>
+                        </details>
+                    </div>
                 </div>
                 <div class="features">
                     <div class="feature-card">
@@ -112,7 +143,7 @@
                                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                                 <polyline points="22 4 12 14.01 9 11.01" />
                             </svg>
-                            Authenticated via Keycloak
+                            Authenticated via <span id="providerName">Keycloak</span>
                         </span>
                     </div>
                 </div>
@@ -198,6 +229,8 @@
 
     <!-- Keycloak JS Adapter -->
     <script src="https://cdn.jsdelivr.net/npm/keycloak-js@latest/dist/keycloak.min.js"></script>
+    <!-- OIDC Client for Generic Providers (Ping Identity) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/oidc-client/1.11.5/oidc-client.min.js"></script>
     <script src="app.js"></script>
 </body>
 

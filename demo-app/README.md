@@ -65,6 +65,16 @@ Follow these steps to configure Keycloak for this demo:
 8. Set "Temporary" to OFF
 9. Click "Save" → "Save password"
 
+## Ping Identity Setup
+
+For detailed instructions on creating and configuring an OIDC application in PingOne, please refer to the [Ping Identity Setup Guide](../docs/ping-identity-setup.md).
+
+**Quick Summary:**
+1. Create a **Single Page App** in PingOne.
+2. Add `http://localhost:5500/` as a **Redirect URI** and **Allowed Origin**.
+3. Enable **Authorization Code** grant with **PKCE**.
+4. Copy the **Client ID** and **Issuer URL** into the Demo App configuration panel.
+
 ## Running the Demo
 
 ### Option 1: VS Code Live Server (Recommended)
